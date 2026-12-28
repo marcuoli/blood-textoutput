@@ -1,0 +1,6 @@
+namespace textoutput
+
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(cell("  ready\t  ",24))?
+    0
+}

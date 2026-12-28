@@ -1,0 +1,25 @@
+namespace textoutput
+
+/// Never pass an untrusted escape sequence to a terminal.
+pub fn label(value: str, unnamed: str = "<unnamed>") -> str {
+    let clean = terminal.sanitize(value).replace("\n","").replace("\r","").replace("\t","").trim()
+    if clean == "" { return terminal.sanitize(unnamed).trim() }
+    let end: u64 = 0
+    for _ in 0u64..80u64 {
+        if end >= clean.len() { return clean.clone() }
+        end = end + 1
+        while end < clean.len() && !clean.is_char_boundary(end) { end = end + 1 }
+    }
+    clean[0..end].clone()
+}
+
+pub fn cell(value: str, width: u64 = 80) -> str {
+    ui.tokens.fit(label(value),width,.Right)
+}
+
+test "controls and wide graphemes" {
+    assert label("  \u{1b}[31mready\u{1b}[0m ") == "ready"
+    assert label(" ") == "<unnamed>"
+    assert cell("界x",2) == "…"
+    assert cell("abcdef",4) == "abc…"
+}
