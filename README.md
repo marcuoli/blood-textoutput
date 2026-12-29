@@ -1,6 +1,6 @@
 # blood-textoutput
 
-Terminal labels and columns for Blood 0.0.25. The import namespace is `textoutput`. Licensed under UPL 1.0.
+Terminal labels and columns for Blood 0.0.26. The import namespace is `textoutput`. Licensed under UPL 1.0.
 
 ## Usage
 
@@ -16,7 +16,7 @@ Keep identifiers separate from labels. Sanitization and truncation may make diff
 
 ## Reproduce the contract
 
-Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.25).
+Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.26).
 From an isolated checkout run the following commands.
 
 ```sh
